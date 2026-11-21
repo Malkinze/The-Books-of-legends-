@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160526">
+  <title>Newsroom | The Books of Legends</title>
+  <style>
+    :root {
+      --bg: #0d0616;
+      --panel: #180a29;
+      --panel-2: #211039;
+      --purple: #a52cff;
+      --purple-2: #6818d8;
+      --lavender: #e8d5ff;
+      --muted: #b9a9ca;
+      --gold: #e8c77a;
+      --line: rgba(210, 173, 255, .16);
+      --white: #fbf8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(116, 35, 173, .20), transparent 34rem),
+        radial-gradient(circle at 95% 28%, rgba(71, 20, 117, .16), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1160px, calc(100% - 36px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13, 6, 22, .88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto;
+      border: 1px solid rgba(232, 199, 122, .55); border-radius: 13px;
+      color: var(--gold); font-family: Georgia, serif; font-size: 23px;
+      background: linear-gradient(145deg, #351052, #160a25);
+      box-shadow: 0 0 24px rgba(165, 44, 255, .18);
+    }
+    .brand-name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: .08em; font-size: 13px; line-height: 1.25; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 20px; color: #d8c9e8; font-size: 13px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .menu-btn { display: none; color: var(--white); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    .hero { padding: 54px 0 34px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font-size: 10px; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 7vw, 76px); line-height: .98; letter-spacing: -.035em; margin: 17px 0 16px; max-width: 800px; }
+    .gradient-text { background: linear-gradient(100deg, #fff 5%, #d9b5ff 52%, #a52cff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); max-width: 640px; font-size: 15px; }
+    .hero-rule { height: 1px; background: linear-gradient(90deg, var(--purple), rgba(165,44,255,0)); margin-top: 32px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 36px 0 17px; }
+    .section-head h2 { font-family: Georgia, serif; font-size: clamp(24px, 4vw, 34px); margin: 0; }
+    .section-head p { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+    .featured {
+      display: grid; grid-template-columns: 1.2fr .8fr; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(120deg, rgba(104,24,216,.18), rgba(24,10,41,.96));
+      box-shadow: 0 22px 70px rgba(0,0,0,.24);
+    }
+    .art-placeholder {
+      position: relative; min-height: 310px; overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(208, 151, 255, .55), transparent 13%),
+        radial-gradient(ellipse at 50% 55%, rgba(128, 44, 255, .65), transparent 34%),
+        radial-gradient(ellipse at 50% 100%, rgba(88, 22, 135, .9), transparent 55%),
+        linear-gradient(135deg, #321052, #10071c 70%);
+    }
+    .art-placeholder::before, .art-placeholder::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+    }
+    .art-placeholder::before {
+      background:
+        linear-gradient(145deg, transparent 38%, rgba(236, 211, 255, .10) 38.3%, transparent 39%),
+        linear-gradient(35deg, transparent 58%, rgba(236, 211, 255, .08) 58.3%, transparent 59%),
+        radial-gradient(circle at 20% 22%, #e6c9ff 0 1px, transparent 2px),
+        radial-gradient(circle at 76% 17%, #e6c9ff 0 1px, transparent 2px),
+        radial-gradient(circle at 84% 66%, #e6c9ff 0 1px, transparent 2px),
+        radial-gradient(circle at 32% 78%, #e6c9ff 0 1px, transparent 2px);
+      opacity: .85;
+    }
+    .art-placeholder::after {
+      background: linear-gradient(0deg, rgba(13,6,22,.62), transparent 65%);
+    }
+    .art-label { position: absolute; z-index: 1; left: 24px; bottom: 20px; color: #f2e6ff; font: italic 16px Georgia, serif; letter-spacing: .08em; }
+    .featured-copy { padding: clamp(24px, 4vw, 42px); display: flex; flex-direction: column; justify-content: center; }
+    .tag { display: inline-flex; width: fit-content; border: 1px solid rgba(232,199,122,.35); color: var(--gold); background: rgba(232,199,122,.07); border-radius: 999px; padding: 5px 11px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+    .featured-copy h2 { font: 700 clamp(25px, 3.5vw, 38px)/1.1 Georgia, serif; margin: 16px 0 10px; }
+    .featured-copy p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .muted-note { color: #9e8eaf; font-size: 11px; }
+    .categories { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .category {
+      display: block; text-align: left; cursor: pointer; min-height: 95px; padding: 15px 13px;
+      border: 1px solid var(--line); border-radius: 15px; color: var(--white);
+      background: linear-gradient(145deg, rgba(40,19,61,.92), rgba(20,9,32,.92));
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .category:hover, .category.selected { transform: translateY(-3px); border-color: rgba(165,44,255,.72); background: linear-gradient(145deg, rgba(83,29,124,.65), rgba(25,10,40,.96)); }
+    .category-icon { display: block; color: #d7adff; font-size: 19px; margin-bottom: 8px; }
+    .category strong { display: block; font-size: 12px; }
+    .category small { display: block; color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .news-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 15px; }
+    .filter-label { color: var(--muted); font-size: 12px; }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .news-card { border: 1px solid var(--line); border-radius: 17px; overflow: hidden; background: rgba(24,10,41,.86); }
+    .news-art { height: 155px; position: relative; background:
+      radial-gradient(circle at 50% 40%, rgba(190,116,255,.52), transparent 20%),
+      linear-gradient(135deg, #48206a, #160a27 70%); }
+    .news-art::after { content: "NEWS IMAGE"; position: absolute; left: 15px; bottom: 12px; color: rgba(255,255,255,.65); font-size: 9px; letter-spacing: .2em; }
+    .news-content { padding: 17px; }
+    .news-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 10px; }
+    .news-content h3 { font: 700 20px/1.2 Georgia, serif; margin: 12px 0 8px; }
+    .news-content p { color: var(--muted); font-size: 12px; margin-bottom: 15px; }
+    .read-more { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .empty-state { display: none; padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; grid-column: 1/-1; }
+    .archive { margin: 48px 0; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(120deg, rgba(48,20,73,.45), rgba(20,8,32,.8)); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .archive h2 { font: 700 25px Georgia, serif; margin: 0 0 5px; }
+    .archive p { color: var(--muted); font-size: 12px; margin: 0; }
+    .social-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0; background: rgba(20,8,32,.55); }
+    .social-head { text-align: center; margin-bottom: 22px; }
+    .social-head h2 { font: 700 30px Georgia, serif; margin: 0 0 7px; }
+    .social-head p { color: var(--muted); font-size: 12px; margin: 0; }
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .social-link { display: flex; align-items: center; gap: 10px; min-width: 155px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); transition: border-color .2s, transform .2s; }
+    .social-link:hover { border-color: var(--purple); transform: translateY(-2px); }
+    .social-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: #2c1742; color: #fff; font-weight: 900; }
+    .social-link strong { display: block; font-size: 12px; }
+    .social-link small { color: var(--muted); font-size: 10px; }
+    footer { padding: 25px 0 35px; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 15px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--gold); }
+    @media (max-width: 900px) {
+      .categories { grid-template-columns: repeat(3, 1fr); }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 12px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 26px, 1160px); }
+      .nav { min-height: 64px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 16px 22px 20px; background: rgba(13,6,22,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .hero { padding-top: 40px; }
+      .featured { grid-template-columns: 1fr; }
+      .art-placeholder { min-height: 220px; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .news-grid { grid-template-columns: 1fr; }
+      .news-art { height: 185px; }
+      .archive { align-items: flex-start; flex-direction: column; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="index.html" aria-label="Books of Legends home">
+        <span class="brand-mark">B</span>
+        <span><span class="brand-name">THE BOOKS OF LEGENDS</span><br><span class="brand-sub">Official Newsroom</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="universe.html">Universe</a>
+        <a href="characters.html">Characters</a>
+        <a href="lore.html">Lore</a>
+        <a href="realm-art.html">Realm Arts</a>
+        <a href="game.html">Game</a>
+        <a class="active" href="news.html">News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <span class="eyebrow">Official updates from the realms</span>
+      <h1><span class="gradient-text">THE REALMS</span><br>HAVE NEWS.</h1>
+      <p class="hero-copy">Your central source for official announcements, upcoming events, game updates and everything happening across The Books of Legends.</p>
+      <div class="hero-rule"></div>
+    </section>
+
+    <section class="shell" aria-labelledby="featured-title">
+      <div class="section-head">
+        <div><h2 id="featured-title">In the Spotlight</h2><p>The featured announcement will appear here.</p></div>
+        <span class="eyebrow">Featured</span>
+      </div>
+      <article class="featured">
+        <div class="art-placeholder" role="img" aria-label="Decorative purple fantasy artwork placeholder">
+          <span class="art-label">A NEW CHAPTER AWAITS</span>
+        </div>
+        <div class="featured-copy">
+          <span class="tag">Featured announcement</span>
+          <h2>Something new is on the horizon.</h2>
+          <p>This space is reserved for the latest major Books of Legends announcement. Replace this text and artwork when the first official news post is ready.</p>
+          <span class="muted-note">No official announcement has been published here yet.</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="shell" id="categories">
+      <div class="section-head">
+        <div><h2>Explore the News</h2><p>Choose a category to find the updates you're looking for.</p></div>
+      </div>
+      <div class="categories">
+        <button class="category selected" data-filter="all"><span class="category-icon">✦</span><strong>All News</strong><small>Everything in one place</small></button>
+        <button class="category" data-filter="announcements"><span class="category-icon">✧</span><strong>Announcements</strong><small>Official statements</small></button>
+        <button class="category" data-filter="game-updates"><span class="category-icon">⚔</span><strong>Game Updates</strong><small>New content and features</small></button>
+        <button class="category" data-filter="events"><span class="category-icon">◈</span><strong>Events</strong><small>Upcoming and live events</small></button>
+        <button class="category" data-filter="development"><span class="category-icon">⌘</span><strong>Development</strong><small>Behind the scenes</small></button>
+        <button class="category" data-filter="patch-notes"><span class="category-icon">📜</span><strong>Patch Notes</strong><small>Fixes and improvements</small></button>
+        <button class="category" data-filter="community"><span class="category-icon">♧</span><strong>Community</strong><small>Community highlights</small></button>
+      </div>
+    </section>
+
+    <section class="shell" id="latest">
+      <div class="section-head">
+        <div><h2>Latest News</h2><p>Official stories and updates from the Books of Legends team.</p></div>
+      </div>
+      <div class="news-toolbar"><span class="filter-label" id="filterLabel">Showing all news</span><span class="muted-note">New posts will be added manually.</span></div>
+      <div class="news-grid" id="newsGrid">
+        <!--
+          MANUAL PUBLISHING:
+          1. Copy one .news-card article below.
+          2. Change data-category to one of:
+             announcements, game-updates, events, development, patch-notes, community
+          3. Replace the title, date, description and image.
+          4. Add a link to a full article if needed.
+          5. Upload the updated news.html to GitHub.
+        -->
+        <div class="empty-state" id="emptyState" style="display:block;">
+          <strong>The newsroom is waiting for its first story.</strong><br>
+          Official news posts will appear here as they are published.
+        </div>
+        <!-- EXAMPLE NEWS CARD TEMPLATE (uncomment and edit when publishing)
+        <article class="news-card" data-category="announcements">
+          <div class="news-art" style="background-image:url('YOUR-IMAGE-URL');background-size:cover;background-position:center;"></div>
+          <div class="news-content">
+            <div class="news-meta"><span class="tag">Announcements</span><time datetime="2026-11-21">21 Nov 2026</time></div>
+            <h3>Your announcement title</h3>
+            <p>Write a short preview of the official announcement here.</p>
+            <a class="read-more" href="article-name.html">Read the story →</a>
+          </div>
+        </article>
+        -->
+      </div>
+    </section>
+
+    <section class="shell">
+      <div class="archive">
+        <div><h2>From the Archives</h2><p>Older announcements and past updates will remain available here as the newsroom grows.</p></div>
+        <span class="tag">Archive coming with first posts</span>
+      </div>
+    </section>
+
+    <section class="social-section" id="official-platforms">
+      <div class="shell">
+        <div class="social-head">
+          <span class="eyebrow">Stay connected</span>
+          <h2>Follow the Realms</h2>
+          <p>Find The Books of Legends on its official platforms.</p>
+        </div>
+        <div class="socials">
+          <a class="social-link" href="https://discord.gg/NSa4Rm3KA" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="background:#5865F2;">◉</span><span><strong>Discord</strong><small>Join the community</small></span>
+          </a>
+          <a class="social-link" href="https://youtube.com/@tbol2005?si=AqifoV0T3d16EzIv" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="background:#e62117;">▶</span><span><strong>YouTube</strong><small>Watch official videos</small></span>
+          </a>
+          <a class="social-link" href="https://x.com/TBOL2026" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="background:#111;">𝕏</span><span><strong>X</strong><small>Follow official updates</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>© <span id="year"></span> The Books of Legends. All rights reserved.</span>
+      <div class="footer-links"><a href="index.html">Home</a><a href="lore.html">Lore</a><a href="realm-art.html">Realm Arts</a><a href="#official-platforms">Official platforms</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    const categoryButtons = document.querySelectorAll('.category');
+    const newsCards = document.querySelectorAll('.news-card');
+    const filterLabel = document.getElementById('filterLabel');
+    const emptyState = document.getElementById('emptyState');
+    const categoryNames = {
+      all: 'all news',
+      announcements: 'announcements',
+      'game-updates': 'game updates',
+      events: 'events',
+      development: 'development news',
+      'patch-notes': 'patch notes',
+      community: 'community news'
+    };
+
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        categoryButtons.forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected');
+        const filter = button.dataset.filter;
+        let visible = 0;
+        newsCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        filterLabel.textContent = `Showing ${categoryNames[filter]}`;
+        if (emptyState) {
+          emptyState.style.display = visible === 0 ? 'block' : 'none';
+          emptyState.innerHTML = visible === 0
+            ? '<strong>No posts in this category yet.</strong><br>Check back when a new update is published.'
+            : '';
+        }
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
