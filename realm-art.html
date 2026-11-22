@@ -1,54 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090811">
-
 <title>Realm Art Encyclopedia | The Books of Legends</title>
 
 <style>
 :root {
     --bg: #090811;
     --panel: #151222;
-    --panel2: #1d1830;
+    --panel2: #211a35;
     --gold: #e8c66a;
     --purple: #a78bfa;
     --text: #f5f0ff;
     --muted: #b5adc9;
-    --border: rgba(183, 156, 255, 0.22);
-    --green: #8be0b0;
+    --border: rgba(183,156,255,.22);
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
-    background:
-        radial-gradient(ellipse at top, #302047 0%, #090811 55%);
+    background: radial-gradient(ellipse at top,#302047 0%,#090811 58%);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial,Helvetica,sans-serif;
     line-height: 1.65;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* NAVIGATION */
+a { color: inherit; text-decoration: none; }
 
 header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(9, 8, 17, 0.95);
+    z-index: 20;
+    background: rgba(9,8,17,.96);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
 }
@@ -85,11 +74,9 @@ nav {
 
 .nav-links a:hover,
 .nav-links .active {
-    background: rgba(232, 198, 106, 0.12);
+    background: rgba(232,198,106,.12);
     color: var(--gold);
 }
-
-/* MAIN LAYOUT */
 
 main {
     max-width: 1150px;
@@ -98,13 +85,10 @@ main {
 }
 
 .hero {
-    padding: clamp(28px, 6vw, 60px);
-    border: 1px solid rgba(232, 198, 106, 0.35);
+    padding: clamp(28px,6vw,60px);
+    border: 1px solid rgba(232,198,106,.35);
     border-radius: 24px;
-    background:
-        linear-gradient(130deg,
-        rgba(93, 57, 139, 0.35),
-        rgba(14, 12, 24, 0.96) 70%);
+    background: linear-gradient(130deg,rgba(93,57,139,.35),rgba(14,12,24,.96) 70%);
     position: relative;
     overflow: hidden;
 }
@@ -114,8 +98,8 @@ main {
     position: absolute;
     right: 7%;
     top: 0;
-    font-size: clamp(100px, 20vw, 190px);
-    color: rgba(232, 198, 106, 0.09);
+    font-size: clamp(100px,20vw,190px);
+    color: rgba(232,198,106,.09);
     pointer-events: none;
 }
 
@@ -128,13 +112,13 @@ main {
 }
 
 h1 {
-    font-size: clamp(38px, 7vw, 72px);
+    font-size: clamp(38px,7vw,72px);
     line-height: 1.05;
     margin: 14px 0;
 }
 
 .hero p {
-    max-width: 720px;
+    max-width: 740px;
     color: #d0c8e0;
     font-size: 16px;
 }
@@ -152,28 +136,20 @@ h1 {
     padding: 6px 12px;
     font-size: 12px;
     color: #ded6ee;
-    background: rgba(255, 255, 255, 0.025);
+    background: rgba(255,255,255,.025);
 }
 
-/* SECTIONS */
+section { margin-top: 38px; }
 
-section {
-    margin-top: 38px;
-}
-
-.section-heading {
-    margin-bottom: 17px;
-}
+.section-heading { margin-bottom: 17px; }
 
 h2 {
     color: #fff0b0;
-    font-size: clamp(25px, 4vw, 34px);
+    font-size: clamp(25px,4vw,34px);
     margin: 0;
 }
 
-h3 {
-    margin: 6px 0;
-}
+h3 { margin: 6px 0; }
 
 .subtitle {
     color: var(--muted);
@@ -183,7 +159,7 @@ h3 {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 14px;
 }
 
@@ -192,7 +168,7 @@ h3 {
     padding: 19px;
     border-radius: 16px;
     border: 1px solid var(--border);
-    background: linear-gradient(145deg, var(--panel2), var(--panel));
+    background: linear-gradient(145deg,var(--panel2),var(--panel));
     position: relative;
     overflow: hidden;
 }
@@ -204,7 +180,7 @@ h3 {
     bottom: 0;
     left: 0;
     width: 3px;
-    background: linear-gradient(var(--purple), var(--gold));
+    background: linear-gradient(var(--purple),var(--gold));
 }
 
 .card p {
@@ -220,92 +196,41 @@ h3 {
     font-weight: bold;
 }
 
-.status {
-    display: inline-block;
-    margin-top: 9px;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: rgba(139, 224, 176, 0.1);
-    color: var(--green);
-    font-size: 11px;
-}
-
-.status.pending {
-    background: rgba(232, 198, 106, 0.1);
-    color: var(--gold);
-}
-
-details {
-    border-top: 1px solid var(--border);
-    padding-top: 11px;
-    margin-top: 13px;
-}
-
-summary {
-    color: var(--gold);
+.rarity-card,
+.art-card {
     cursor: pointer;
-    font-weight: bold;
+    transition: transform .2s,border-color .2s,background .2s;
+}
+
+.rarity-card:hover,
+.art-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232,198,106,.65);
+    background: linear-gradient(145deg,#302348,#171222);
+}
+
+.rarity-number {
+    color: var(--gold);
+    font-size: 35px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.art-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.art-card h3 { color: #fff0b0; }
+
+.arrow {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--gold);
     font-size: 13px;
+    font-weight: bold;
 }
-
-details p {
-    margin-bottom: 0;
-}
-
-/* RULES AND RARITIES */
-
-.rules {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-}
-
-.rule {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-}
-
-.rule-icon {
-    flex-shrink: 0;
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    background: rgba(167, 139, 250, 0.13);
-    border-radius: 12px;
-    font-size: 20px;
-}
-
-.rule p {
-    margin: 4px 0 0;
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.rarities {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.rarity {
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.025);
-}
-
-.rarity strong {
-    display: block;
-    color: #fff0b0;
-}
-
-.rarity small {
-    color: var(--muted);
-}
-
-/* SEARCH */
 
 .controls {
     display: flex;
@@ -314,8 +239,8 @@ details p {
     margin: 18px 0;
 }
 
-input,
-select {
+input {
+    width: 100%;
     padding: 12px;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -324,17 +249,7 @@ select {
     font-size: 14px;
 }
 
-input {
-    flex: 1;
-    min-width: 180px;
-}
-
-select {
-    max-width: 100%;
-}
-
-input:focus,
-select:focus {
+input:focus {
     outline: 1px solid var(--purple);
 }
 
@@ -343,23 +258,74 @@ select:focus {
     font-size: 12px;
 }
 
-.empty {
-    display: none;
-    padding: 22px;
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-    text-align: center;
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 22px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(255,255,255,.035);
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.back-button:hover {
+    background: rgba(232,198,106,.1);
+}
+
+.page-hero {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(130deg,rgba(93,57,139,.25),rgba(14,12,24,.95));
+    margin-bottom: 25px;
+}
+
+.page-hero h1 {
+    font-size: clamp(34px,6vw,54px);
+}
+
+.skill-section { margin-top: 30px; }
+
+.skill-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(145deg,var(--panel2),var(--panel));
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.skill-type {
+    color: var(--purple);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.skill-card p {
+    color: #d0c8e0;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.info-panel {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(167,139,250,.06);
     color: var(--muted);
 }
 
-.notice {
-    padding: 17px;
-    border: 1px solid rgba(232, 198, 106, 0.3);
-    border-radius: 14px;
-    background: rgba(232, 198, 106, 0.05);
-    color: #d8cfb4;
-    font-size: 14px;
-}
+.hidden { display: none !important; }
 
 footer {
     text-align: center;
@@ -369,44 +335,18 @@ footer {
     font-size: 12px;
 }
 
-/* MOBILE */
-
-@media (max-width: 800px) {
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .rarities {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+@media(max-width:800px) {
+    .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
-@media (max-width: 560px) {
-    main {
-        padding: 17px 12px 45px;
-    }
-
-    nav {
-        padding: 11px;
-    }
-
-    .nav-links {
-        gap: 2px;
-    }
-
-    .nav-links a {
-        padding: 6px;
-        font-size: 11px;
-    }
-
-    .grid,
-    .rules {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 27px 20px;
-    }
+@media(max-width:560px) {
+    main { padding: 17px 12px 45px; }
+    nav { padding: 11px; }
+    .nav-links { gap: 2px; }
+    .nav-links a { padding: 6px; font-size: 11px; }
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 27px 20px; }
+    .page-hero { padding: 22px; }
 }
 </style>
 </head>
@@ -416,13 +356,12 @@ footer {
 <header>
 <nav>
     <a class="brand" href="index.html">BOOKS OF LEGENDS</a>
-
     <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="universe.html">Universe</a>
         <a href="characters.html">Characters</a>
         <a href="lore.html">Lore</a>
-        <a class="active" href="realm-art.html">Realm Art</a>
+        <a class="active" href="realm-art.html">Realm Arts</a>
         <a href="news.html">News</a>
         <a href="game.html">Game</a>
     </div>
@@ -431,466 +370,447 @@ footer {
 
 <main>
 
-<!-- HERO -->
+<!-- MAIN ENCYCLOPEDIA VIEW -->
 
-<div class="hero">
-    <div class="eyebrow">Power • Mastery • Evolution</div>
+<div id="homeView">
 
-    <h1>
-        Realm Art<br>
-        <span style="color:var(--gold)">Encyclopedia</span>
-    </h1>
-
-    <p>
-        Within the realms, power takes many forms. Discover the
-        Realm Arts, their known abilities, their evolutionary paths,
-        and the secrets that may one day unlock their full potential.
-    </p>
-
-    <div class="pills">
-        <span class="pill">Combat</span>
-        <span class="pill">Passives</span>
-        <span class="pill">Art Rebirth</span>
-        <span class="pill">Transformations</span>
+    <div class="hero">
+        <div class="eyebrow">Power • Mastery • Evolution</div>
+        <h1>
+            Realm Art<br>
+            <span style="color:var(--gold)">Encyclopedia</span>
+        </h1>
+        <p>
+            Discover the 18 Realm Arts, each possessing its own
+            abilities, characteristics, and path of mastery.
+            Explore their skills and Art Rebirth forms, and learn
+            how each power shapes combat across the realms.
+        </p>
+        <div class="pills">
+            <span class="pill">18 Realm Arts</span>
+            <span class="pill">4 Rarities</span>
+            <span class="pill">Skills</span>
+            <span class="pill">Art Rebirth</span>
+        </div>
     </div>
+
+    <section>
+        <div class="section-heading">
+            <h2>Explore by Rarity</h2>
+            <p class="subtitle">
+                Select a rarity to discover the Realm Arts
+                belonging to it.
+            </p>
+        </div>
+        <div class="grid" id="rarityGrid"></div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>The Realm Art System</h2>
+            <p class="subtitle">
+                Every Realm Art has its own identity, abilities,
+                and progression.
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="tag">Abilities</div>
+                <h3>Skills</h3>
+                <p>
+                    Discover the abilities associated with each
+                    Realm Art and learn how they function.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="tag">Progression</div>
+                <h3>Art Rebirth</h3>
+                <p>
+                    Explore the evolved forms and additional
+                    abilities associated with each Art.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="tag">Characteristics</div>
+                <h3>Passives</h3>
+                <p>
+                    Learn about the passive characteristics
+                    associated with individual Realm Arts.
+                </p>
+            </div>
+        </div>
+    </section>
+
 </div>
 
-<!-- RULES -->
+<!-- RARITY VIEW -->
 
-<section>
-    <div class="section-heading">
-        <h2>Realm Art Fundamentals</h2>
-        <p class="subtitle">
-            The current foundations of the Realm Art system.
-            Individual mechanics can vary between arts.
-        </p>
-    </div>
+<div id="rarityView" class="hidden">
+    <button class="back-button" onclick="showHome()">← All Rarities</button>
 
-    <div class="rules">
-
-        <div class="card rule">
-            <div class="rule-icon">⚔️</div>
-            <div>
-                <strong>Abilities & Cooldowns</strong>
-                <p>
-                    Realm Arts provide abilities for combat and other
-                    activities. Individual abilities can have their own
-                    requirements and cooldowns.
-                </p>
-            </div>
-        </div>
-
-        <div class="card rule">
-            <div class="rule-icon">📈</div>
-            <div>
-                <strong>Character Stats</strong>
-                <p>
-                    Strength and IQ are the primary stats currently
-                    associated with character progression. Exact
-                    ability scaling can vary.
-                </p>
-            </div>
-        </div>
-
-        <div class="card rule">
-            <div class="rule-icon">🌿</div>
-            <div>
-                <strong>Passive Abilities</strong>
-                <p>
-                    Many arts have passive abilities. Regeneration,
-                    Endurance, and Observation are examples of
-                    established passive names.
-                </p>
-            </div>
-        </div>
-
-        <div class="card rule">
-            <div class="rule-icon">🔥</div>
-            <div>
-                <strong>Art Rebirth</strong>
-                <p>
-                    Art Rebirth is the established name for the
-                    art-evolution system. The exact requirements
-                    depend on the art and its finalized design.
-                </p>
-            </div>
-        </div>
-
-        <div class="card rule">
-            <div class="rule-icon">🛌</div>
-            <div>
-                <strong>Recovery</strong>
-                <p>
-                    Rest is part of the planned recovery system.
-                    Food may also be used as an optional recovery
-                    mechanic.
-                </p>
-            </div>
-        </div>
-
-        <div class="card rule">
-            <div class="rule-icon">🔒</div>
-            <div>
-                <strong>Lost Realm Arts</strong>
-                <p>
-                    Lost arts are difficult to regain. Their exact
-                    recovery methods remain under development.
-                </p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- RARITIES -->
-
-<section>
-    <div class="section-heading">
-        <h2>Rarity Framework</h2>
-        <p class="subtitle">
-            Some rarity names are being revised. Unconfirmed
-            replacements are deliberately left unnamed.
-        </p>
-    </div>
-
-    <div class="rarities">
-        <div class="rarity">
-            <strong>Common</strong>
-            <small>Current tier name</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Uncommon</strong>
-            <small>Current tier name</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Legendary</strong>
-            <small>Current tier name</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Mythic</strong>
-            <small>Current tier name</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Epic replacement</strong>
-            <small>New name pending</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Divine replacement</strong>
-            <small>New name pending</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Rare</strong>
-            <small>Removed from the planned list</small>
-        </div>
-
-        <div class="rarity">
-            <strong>Final arrangement</strong>
-            <small>Still under development</small>
-        </div>
-    </div>
-</section>
-
-<!-- ART ARCHIVE -->
-
-<section id="archive">
-    <div class="section-heading">
-        <h2>The Realm Art Archive</h2>
-        <p class="subtitle">
-            Search the known arts and open a card to inspect its
-            recorded details.
-        </p>
+    <div class="page-hero">
+        <div class="eyebrow">Realm Art Classification</div>
+        <h1 id="rarityTitle"></h1>
+        <p id="rarityDescription" class="subtitle"></p>
     </div>
 
     <div class="controls">
-        <input
-            id="search"
-            type="search"
-            placeholder="Search Realm Arts..."
-            aria-label="Search Realm Arts"
-        >
-
-        <select id="filter" aria-label="Filter by category">
-            <option value="all">All Categories</option>
-            <option value="elemental">Elemental</option>
-            <option value="combat">Combat & Control</option>
-            <option value="space">Space & Time</option>
-            <option value="mystic">Mystic & Other</option>
-        </select>
+        <input id="artSearch" type="search"
+            placeholder="Search Arts in this rarity..."
+            aria-label="Search Arts">
     </div>
 
     <p id="count"></p>
+    <div class="grid" id="artGrid"></div>
+</div>
 
-    <div class="grid" id="artGrid">
+<!-- INDIVIDUAL ART VIEW -->
 
-        <!-- FIRE -->
+<div id="artView" class="hidden">
+    <button class="back-button" onclick="showRarity()">← Back to Rarity</button>
 
-        <article class="card art"
-            data-category="elemental"
-            data-name="fire phosphar inferno">
+    <div class="page-hero">
+        <div class="eyebrow" id="artRarity"></div>
+        <h1 id="artTitle"></h1>
+        <p id="artDescription" class="subtitle"></p>
+    </div>
 
-            <div class="tag">Elemental</div>
-            <h3>Art of Fire</h3>
-
-            <p>
-                A fire-based Realm Art with two established
-                evolutionary names.
+    <section class="skill-section">
+        <div class="section-heading">
+            <h2>Skills</h2>
+            <p class="subtitle">
+                Abilities belonging to this Realm Art.
             </p>
+        </div>
+        <div id="baseSkills"></div>
+    </section>
 
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    <strong>Phosphar:</strong> Toxic green fire.
-                </p>
-                <p>
-                    <strong>Inferno:</strong> Black fire, described
-                    as the final form of this path.
-                </p>
-                <p>
-                    The full move list and evolution requirements
-                    remain in development.
-                </p>
-            </details>
+    <section class="skill-section">
+        <div class="section-heading">
+            <h2>Passive Abilities</h2>
+        </div>
+        <div id="passives"></div>
+    </section>
 
-            <span class="status">Established concept</span>
-        </article>
-
-        <!-- WATER -->
-
-        <article class="card art"
-            data-category="elemental"
-            data-name="water tidal surge water bombs">
-
-            <div class="tag">Elemental</div>
-            <h3>Art of Water</h3>
-
-            <p>
-                A water art with ranged attacks and a moon-linked
-                ability.
+    <section class="skill-section">
+        <div class="section-heading">
+            <h2>Art Rebirth</h2>
+            <p class="subtitle">
+                Explore the evolved forms and their abilities.
             </p>
+        </div>
+        <div id="rebirths"></div>
+    </section>
+</div>
 
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    <strong>M1:</strong> Water bombs.
-                </p>
-                <p>
-                    <strong>Tidal Surge:</strong> Receives a boost
-                    during a full moon.
-                </p>
-                <p>
-                    Other abilities and exact numerical values
-                    remain in development.
-                </p>
-            </details>
+</main>
 
-            <span class="status">Established concept</span>
+<footer>
+    The Books of Legends • Realm Art Encyclopedia
+</footer>
+
+<script>
+const rarityData = {
+    "Common": [
+        "Fire",
+        "Ice",
+        "Earth",
+        "Wind",
+        "Puppetry"
+    ],
+    "Rare": [
+        "Water",
+        "Lightning/Storm",
+        "Reflection",
+        "Thread",
+        "Dark"
+    ],
+    "Legendary": [
+        "Blood Manipulation",
+        "Copy",
+        "Transformation",
+        "Space",
+        "Necromancy"
+    ],
+    "Mythical": [
+        "Time",
+        "Shadow",
+        "Cosmic Light"
+    ]
+};
+
+/*
+    Only information currently recorded for Fire is included.
+    Additional descriptions and skill details can be added later.
+*/
+
+const artData = {
+    "Fire": {
+        description:
+            "A fire-based Realm Art with the evolutionary forms Phosphar and Inferno.",
+
+        skills: [
+            {
+                name: "Fire Arrow",
+                description:
+                    "Fires three arrows consecutively.",
+                details:
+                    "Recorded cooldown: 10 seconds."
+            },
+            {
+                name: "Firebomb",
+                description:
+                    "A recorded skill of the Fire Art."
+            },
+            {
+                name: "Fire Dragon",
+                description:
+                    "A recorded skill of the Fire Art."
+            },
+            {
+                name: "Fury Fist",
+                description:
+                    "A recorded Fire Art skill.",
+                details:
+                    "Recorded cooldown: 5 seconds."
+            },
+            {
+                name: "Curtain Shutdown",
+                description:
+                    "A recorded skill of the Fire Art."
+            }
+        ],
+
+        m1: [
+            "Right Blast",
+            "Left Blast",
+            "Both Blast"
+        ],
+
+        passives: [
+            {
+                name: "Regeneration",
+                description:
+                    "A passive ability associated with the Fire Art."
+            }
+        ],
+
+        rebirths: [
+            {
+                name: "Phosphar",
+                description:
+                    "An evolved form of Fire associated with toxic green flames.",
+                skills: [
+                    {
+                        name: "Vanishing Hell",
+                        description:
+                            "A recorded Phosphar skill."
+                    },
+                    {
+                        name: "Lantern Circle",
+                        description:
+                            "Creates five lanterns.",
+                        details:
+                            "Recorded cooldown: 15 seconds."
+                    },
+                    {
+                        name: "Spider Assassination",
+                        description:
+                            "A recorded Phosphar skill involving Thermal Laceration and an exploding web cocoon."
+                    }
+                ],
+                m1:
+                    "Improved blast attacks with a shorter cooldown."
+            },
+            {
+                name: "Inferno",
+                description:
+                    "A further evolved form of Fire associated with black flames.",
+                skills: [
+                    {
+                        name: "Amatarasm",
+                        description:
+                            "A recorded Inferno skill. Its detailed explanation is not yet included."
+                    },
+                    {
+                        name: "Wild Fire Dance",
+                        description:
+                            "A recorded Inferno skill."
+                    },
+                    {
+                        name: "Fury Jab",
+                        description:
+                            "A recorded Inferno skill.",
+                        details:
+                            "Recorded cooldown: 10 seconds."
+                    },
+                    {
+                        name: "Infernal Punishment",
+                        description:
+                            "A recorded Inferno skill.",
+                        details:
+                            "Recorded cooldown: 20 seconds."
+                    },
+                    {
+                        name: "Vortex Release",
+                        description:
+                            "A recorded Inferno skill."
+                    }
+                ]
+            }
+        ],
+
+        special: [
+            {
+                name: "Burning Technique: Hailstones",
+                description:
+                    "A recorded Fire technique that covers a very large area and makes escaping its area extremely difficult."
+            }
+        ]
+    }
+};
+
+const rarityDescriptions = {
+    "Common": "Explore the five Realm Arts classified as Common.",
+    "Rare": "Explore the five Realm Arts classified as Rare.",
+    "Legendary": "Explore the five Realm Arts classified as Legendary.",
+    "Mythical": "Explore the three Realm Arts classified as Mythical."
+};
+
+let currentRarity = "";
+
+const homeView = document.getElementById("homeView");
+const rarityView = document.getElementById("rarityView");
+const artView = document.getElementById("artView");
+
+function createRarityCards() {
+    const grid = document.getElementById("rarityGrid");
+
+    grid.innerHTML = Object.entries(rarityData).map(([rarity, arts]) => `
+        <article class="card rarity-card"
+            onclick="openRarity('${rarity}')"
+            tabindex="0"
+            role="button"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRarity('${rarity}')}">
+            <div class="tag">Realm Art Rarity</div>
+            <div class="rarity-number">${arts.length}</div>
+            <h3>${rarity}</h3>
+            <p>${rarityDescriptions[rarity]}</p>
+            <div class="art-count">${arts.length} Arts</div>
+            <span class="arrow">Explore Rarity →</span>
         </article>
+    `).join("");
+}
 
-        <!-- ICE -->
+function hideAllViews() {
+    homeView.classList.add("hidden");
+    rarityView.classList.add("hidden");
+    artView.classList.add("hidden");
+}
 
-        <article class="card art"
-            data-category="elemental"
-            data-name="ice">
+function showHome() {
+    hideAllViews();
+    homeView.classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
 
-            <div class="tag">Elemental</div>
-            <h3>Art of Ice</h3>
+function showRarity() {
+    hideAllViews();
+    rarityView.classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
 
-            <p>
-                An established Realm Art concept with its detailed
-                move set still being developed.
-            </p>
+function openRarity(rarity) {
+    currentRarity = rarity;
 
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    Its final abilities, passive, rarity, and
-                    Art Rebirth form have not all been finalized.
-                </p>
-            </details>
+    document.getElementById("rarityTitle").textContent = rarity;
+    document.getElementById("rarityDescription").textContent =
+        rarityDescriptions[rarity];
 
-            <span class="status pending">In Development</span>
+    document.getElementById("artSearch").value = "";
+
+    renderArts(rarityData[rarity]);
+
+    hideAllViews();
+    rarityView.classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+
+function renderArts(arts) {
+    const grid = document.getElementById("artGrid");
+
+    grid.innerHTML = arts.map(art => `
+        <article class="card art-card"
+            onclick="openArt('${art.replace(/'/g, "\\'")}')"
+            tabindex="0"
+            role="button"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArt('${art.replace(/'/g, "\\'")}')}">
+            <div class="tag">${currentRarity}</div>
+            <h3>${art}</h3>
+            <p>Explore the ${art} Realm Art and its abilities.</p>
+            <span class="arrow">Open Art →</span>
         </article>
+    `).join("");
 
-        <!-- EARTH -->
+    document.getElementById("count").textContent =
+        `${arts.length} Realm Art${arts.length === 1 ? "" : "s"}`;
+}
 
-        <article class="card art"
-            data-category="elemental"
-            data-name="earth rock stump">
+document.getElementById("artSearch").addEventListener("input", function() {
+    const query = this.value.toLowerCase();
 
-            <div class="tag">Elemental</div>
-            <h3>Art of Earth</h3>
+    const filtered = rarityData[currentRarity].filter(art =>
+        art.toLowerCase().includes(query)
+    );
 
-            <p>
-                An earth art featuring a rising-rock attack.
-            </p>
+    renderArts(filtered);
+});
 
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    <strong>M1: Rock Stump.</strong>
-                </p>
-                <p>
-                    Rocks shoot upward in a straight line.
-                </p>
-                <p>
-                    Additional abilities and balance values
-                    remain in development.
-                </p>
-            </details>
+function createSkillCard(skill, type = "Skill") {
+    return `
+        <div class="skill-card">
+            <div class="skill-type">${type}</div>
+            <h3>${skill.name}</h3>
+            <p>${skill.description || ""}</p>
+            ${skill.details ? `<p>${skill.details}</p>` : ""}
+        </div>
+    `;
+}
 
-            <span class="status">M1 established</span>
-        </article>
+function openArt(art) {
+    const data = artData[art] || {};
 
-        <!-- LIGHTNING -->
+    document.getElementById("artTitle").textContent = art;
+    document.getElementById("artRarity").textContent = currentRarity;
+    document.getElementById("artDescription").textContent =
+        data.description || `Explore the ${art} Realm Art and its abilities.`;
 
-        <article class="card art"
-            data-category="elemental"
-            data-name="lightning storm">
+    const baseSkills = document.getElementById("baseSkills");
+    let skillHTML = "";
 
-            <div class="tag">Elemental</div>
-            <h3>Art of Lightning</h3>
+    if (data.m1 && data.m1.length) {
+        skillHTML += `
+            <div class="skill-card">
+                <div class="skill-type">M1 Attacks</div>
+                <h3>Basic Attacks</h3>
+                <p>${data.m1.join(" • ")}</p>
+            </div>
+        `;
+    }
 
-            <p>
-                A lightning-based art associated with storms.
-            </p>
+    if (data.skills && data.skills.length) {
+        skillHTML += data.skills.map(skill =>
+            createSkillCard(skill)
+        ).join("");
+    }
 
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    Its abilities, passive, rarity, and Art Rebirth
-                    mechanics remain under development.
-                </p>
-            </details>
+    if (data.special && data.special.length) {
+        skillHTML += data.special.map(skill =>
+            createSkillCard(skill, "Special Technique")
+        ).join("");
+    }
 
-            <span class="status pending">In Development</span>
-        </article>
-
-        <!-- WIND -->
-
-        <article class="card art"
-            data-category="elemental"
-            data-name="wind">
-
-            <div class="tag">Elemental</div>
-            <h3>Art of Wind</h3>
-
-            <p>
-                An established wind-themed art concept.
-            </p>
-
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    Specific moves and progression mechanics
-                    remain under development.
-                </p>
-            </details>
-
-            <span class="status pending">In Development</span>
-        </article>
-
-        <!-- PUPPETRY -->
-
-        <article class="card art"
-            data-category="combat"
-            data-name="puppetry">
-
-            <div class="tag">Combat & Control</div>
-            <h3>Art of Puppetry</h3>
-
-            <p>
-                A control-focused Realm Art concept.
-            </p>
-
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    Abilities, control limits, and counterplay
-                    remain under development.
-                </p>
-            </details>
-
-            <span class="status pending">In Development</span>
-        </article>
-
-        <!-- BLOOD -->
-
-        <article class="card art"
-            data-category="combat"
-            data-name="blood manipulation">
-
-            <div class="tag">Combat & Control</div>
-            <h3>Art of Blood Manipulation</h3>
-
-            <p>
-                A blood-themed power within the Realm Art system.
-            </p>
-
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    Its in-game abilities, requirements, and
-                    progression have not been finalized.
-                </p>
-            </details>
-
-            <span class="status pending">In Development</span>
-        </article>
-
-        <!-- COPY -->
-
-        <article class="card art"
-            data-category="combat"
-            data-name="copy">
-
-            <div class="tag">Combat & Control</div>
-            <h3>Art of Copy</h3>
-
-            <p>
-                A replication-themed art concept.
-            </p>
-
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    What can be copied and the restrictions
-                    governing copied abilities remain undecided.
-                </p>
-            </details>
-
-            <span class="status pending">In Development</span>
-        </article>
-
-        <!-- REFLECTION -->
-
-        <article class="card art"
-            data-category="combat"
-            data-name="reflection">
-
-            <div class="tag">Combat & Control</div>
-            <h3>Art of Reflection</h3>
-
-            <p>
-                An art concept built around reflection.
-            </p>
-
-            <details>
-                <summary>Explore Art Details</summary>
-                <p>
-                    Its defensive rules, limitations, and possible
-                    counters remain in development.
-                </p>
-            </details>
-
-            <span class="status pending">In Development</span>
-        </article>
-
-        <!-- MAGNET -->
-
-        <article 
+    ba
