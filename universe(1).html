@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080710">
+<meta name="description" content="Explore the realms and islands of The Books of Legends.">
+<title>Universe Explorer | The Books of Legends</title>
+<style>
+:root{--bg:#080710;--panel:#171126;--panel2:#211631;--gold:#f2c76a;--purple:#a879ff;--text:#f8f4ff;--muted:#bdb2d1;--line:rgba(185,145,255,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 50% -15%,#24143b 0%,var(--bg) 54%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:rgba(8,7,16,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:14px}
+.links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.links a:hover,.links a[aria-current=page]{color:var(--gold)}
+.wrap{width:min(1100px,92%);margin:auto}
+.hero{padding:72px 20px;background:radial-gradient(ellipse at 75% 20%,rgba(168,121,255,.25),transparent 55%),radial-gradient(ellipse at 15% 80%,rgba(242,199,106,.1),transparent 45%),linear-gradient(135deg,#1b1230,#080710 70%);border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:bold;color:var(--gold)}
+h1{font-size:clamp(38px,7vw,70px);line-height:1.08;margin:12px 0 18px}
+.hero p{max-width:720px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:11px 16px;font-size:13px;font-weight:bold}
+.btn.primary{background:var(--gold);color:#1a1124;border-color:var(--gold)}
+main{padding:40px 0 65px}
+section{scroll-margin-top:90px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:clamp(25px,4vw,35px);margin:7px 0}
+.head p,.realm-copy{color:var(--muted);font-size:14px;max-width:760px}
+.search{width:100%;background:#100c1b;border:1px solid var(--line);color:var(--text);padding:15px;border-radius:10px;font-size:15px;outline:none;margin:18px 0 8px}
+.search:focus{border-color:var(--purple)}
+.hint{font-size:12px;color:var(--muted);margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.island{display:flex;flex-direction:column;min-height:195px;padding:21px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle at 100% 0,rgba(168,121,255,.14),transparent 50%),linear-gradient(145deg,#211631,#141020);transition:.18s}
+.island:hover{transform:translateY(-4px);border-color:rgba(242,199,106,.7)}
+.islandtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.icon{font-size:29px}.num{font-size:11px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:3px 9px}
+.island h3{font-size:19px;color:var(--gold);margin-bottom:7px}
+.island p{font-size:13px;color:var(--muted);flex:1}
+.open{font-size:12px;font-weight:bold;margin-top:17px}.open span{color:var(--gold)}
+.empty{display:none;border:1px dashed var(--line);border-radius:10px;padding:24px;color:var(--muted);text-align:center;margin-top:12px}
+.realms{margin-top:55px;padding-top:35px;border-top:1px solid var(--line)}
+.realm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.realm{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#1a132a,#100d19);overflow:hidden}
+.realm summary{list-style:none;cursor:pointer;padding:21px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.realm summary::-webkit-details-marker{display:none}
+.realm summary:after{content:"+";color:var(--gold);font-size:23px;line-height:1}
+.realm[open] summary:after{content:"−"}
+.realm summary:hover h3{color:#ffe3a0}
+.realm-number{color:var(--purple);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.realm h3{color:var(--gold);font-size:19px;margin-top:4px}
+.realm-body{padding:0 22px 22px;border-top:1px solid var(--line)}
+.realm-body p{color:var(--muted);font-size:14px;margin-top:15px}
+.realm-body h4{color:var(--purple);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 5px}
+.realm-body ul{padding-left:19px;color:#e8e0f2;font-size:14px}
+.realm-body li{margin:3px 0}
+.realm-subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.island-section{margin-top:8px}
+footer{border-top:1px solid var(--line);padding:27px 18px;text-align:center;color:var(--muted);font-size:12px}
+footer strong{color:var(--gold)}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:55px 20px}}
+@media(max-width:560px){.grid,.realm-list{grid-template-columns:1fr}.links{gap:10px}.island{min-height:180px}.nav{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+<a class="brand" href="index.html">BOOKS OF LEGENDS</a>
+<nav class="links" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="universe.html" aria-current="page">Universe</a><a href="characters.html">Characters</a><a href="lore.html">Lore</a><a href="realm-art.html">Realm Arts</a><a href="news.html">News</a><a href="game.html">Game</a>
+</nav></div></header>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">World Atlas · Realms &amp; Islands</div>
+<h1>Universe Explorer</h1>
+<p>Explore the realms and discover the places, inhabitants, and notable figures found throughout The Books of Legends.</p>
+<div class="actions"><a class="btn primary" href="#realms">Explore the Realms</a><a class="btn" href="#border-islands">Explore Border Realm Islands</a></div>
+</div></section>
+
+<main class="wrap">
+<section class="realms" id="realms" style="margin-top:0;padding-top:0;border-top:0">
+<div class="head"><div><div class="kicker">The Universe</div><h2>The Seven Realms</h2><p class="realm-copy">Explore each realm to view its confirmed public information.</p></div></div>
+<div class="realm-list">
+<details class="realm" open>
+<summary><div><div class="realm-number">Realm 01</div><h3>The Border Realm</h3><div class="realm-subtitle">Also known by NPCs as the Known World</div></div></summary>
+<div class="realm-body">
+<p>The Border Realm is the first realm in this explorer. NPCs commonly refer to it as the Known World.</p>
+</div></details>
+
+<details class="realm">
+<summary><div><div class="realm-number">Realm 02</div><h3>The Dark Realm</h3></div></summary>
+<div class="realm-body">
+<h4>Notable Places</h4><ul><li>Illusion Palace</li><li>Rhapsody Castle</li></ul>
+<h4>Notable Characters</h4><ul><li>Eminence</li><li>Rhapsody</li></ul>
+<h4>NPCs &amp; Inhabitants</h4><ul><li>Kaihu</li><li>Deformed beings</li><li>Shadow creatures</li></ul>
+</div></details>
+
+<details class="realm">
+<summary><div><div class="realm-number">Realm 03</div><h3>The Godly Realm</h3></div></summary>
+<div class="realm-body">
+<h4>Notable Places</h4><ul><li>Temple of the Strongest (Conqueror Domain)</li><li>Magic City</li></ul>
+<h4>Notable Characters</h4><ul><li>Conqueror</li><li>Giants</li></ul>
+<h4>NPCs &amp; Inhabitants</h4><ul><li>Angels</li><li>Divine entities</li></ul>
+<p>This is the home of the first being to unlock their first form.</p>
+</div></details>
+
+<details class="realm">
+<summary><div><div class="realm-number">Realm 04</div><h3>4th Realm (Aquarius)</h3></div></summary>
+<div class="realm-body">
+<p>A world consisting entirely of water. Every land and place exists within the waters.</p>
+<h4>Notable Place</h4><ul><li>Prison of the Destroyer</li></ul>
+<h4>Notable Characters</h4><ul><li>Destroyer</li></ul>
+</div></details>
+
+<details class="realm">
+<summary><div><div class="realm-number">Realm 05</div><h3>The Beyonder Realms</h3></div></summary>
+<div class="realm-body">
+<h4>Notable Place / Island</h4><ul><li>The Forgotten Kingdom</li></ul>
+<h4>Notable Characters</h4><ul><li>Hallow</li></ul>
+<h4>Inhabitants</h4><ul><li>The Forgotten Kingdom's people</li></ul>
+<p>The Beyonder Realms currently have one island.</p>
+</div></details>
+
+<details class="realm">
+<summary><div><div class="realm-number">Realm 06</div><h3>The Celestial Realms</h3></div></summary>
+<div class="realm-body">
+<h4>Notable Places</h4><ul><li>Time Palace</li><li>The Celestial Palace</li></ul>
+<h4>Notable Characters</h4><ul><li>The Creator</li><li>Lord Kasera</li><li>Sovereign Malkinze</li></ul>
+<h4>Inhabitants</h4><ul><li>Ancient beings</li><li>Evolved beautiful beings</li></ul>
+</div></details>
+
+<details class="realm">
+<summary><div><div class="realm-number">Realm 07</div><h3>The Finale Realm</h3></div></summary>
+<div class="realm-body">
+<h4>Major Characters</h4><ul><li>Great Lord Yami</li><li>Core Centurions</li></ul>
+<h4>Other Inhabitants &amp; Forces</h4><ul><li>Void Walkers</li><li>Night Soldiers</li><li>Black Soldiers</li></ul>
+</div></details>
+</div>
+</section>
+
+<section id="border-islands" class="island-section">
+<div class="head"><div><div class="kicker">The Border Realm</div><h2>Explore the Islands</h2><p>Choose an island to open its dedicated page.</p></div></div>
+<input id="islandSearch" class="search" type="search" placeholder="Search islands or keywords..." aria-label="Search islands">
+<div class="hint"><span id="resultCount">13</span> islands listed</div>
+<div class="grid" id="islandGrid">
+<a class="island" href="plain-lands.html" data-search="plain lands city skyscrapers great book statue thieves modern streets"><div class="islandtop"><span class="icon">🏙️</span><span class="num">ISLAND 01</span></div><h3>Plain Lands</h3><p>A modern city of skyscrapers, busy streets and the Great Book of Legends statue.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="dense-forest.html" data-search="dense forest mist wildlife talking animals fours quadrupeds"><div class="islandtop"><span class="icon">🌲</span><span class="num">ISLAND 02</span></div><h3>Dense Forest</h3><p>A misty woodland where some animals speak and wildlife can be encountered.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="dark-jungle.html" data-search="dark jungle vegetation trails forest exploration"><div class="islandtop"><span class="icon">🌿</span><span class="num">ISLAND 03</span></div><h3>Dark Jungle</h3><p>Explore the dense jungle and its paths.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="mechanics-workshop.html" data-search="mechanics workshop gears equipment weapons machines invention"><div class="islandtop"><span class="icon">⚙️</span><span class="num">ISLAND 04</span></div><h3>Mechanics Workshop</h3><p>A destination associated with gears, equipment and weapons.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="glowing-mines.html" data-search="glowing mines underground tunnels luminous mining"><div class="islandtop"><span class="icon">💎</span><span class="num">ISLAND 05</span></div><h3>Glowing Mines</h3><p>Explore the glowing underground mines.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="exotic-beach.html" data-search="exotic beach tropical coast shoreline ocean"><div class="islandtop"><span class="icon">🏝️</span><span class="num">ISLAND 06</span></div><h3>Exotic Beach</h3><p>A coastal destination along the island routes.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="blue-sea.html" data-search="blue sea underwater ocean reef seabed aquatic"><div class="islandtop"><span class="icon">🌊</span><span class="num">ISLAND 07</span></div><h3>Blue Sea</h3><p>An underwater destination for exploring beneath the waves.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="crystal-isle.html" data-search="crystal isle crystals"><div class="islandtop"><span class="icon">🔮</span><span class="num">ISLAND 08</span></div><h3>Crystal Isle</h3><p>Discover Crystal Isle.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="skyfall-atoll.html" data-search="skyfall atoll skyfall gates whirlpool essence"><div class="islandtop"><span class="icon">☁️</span><span class="num">ISLAND 09</span></div><h3>Skyfall Atoll</h3><p>Discover Skyfall Atoll and its routes.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="phantom-reef.html" data-search="phantom reef reef"><div class="islandtop"><span class="icon">👻</span><span class="num">ISLAND 10</span></div><h3>Phantom Reef</h3><p>Explore Phantom Reef.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="iron-archipelago.html" data-search="iron archipelago islands coast"><div class="islandtop"><span class="icon">⚓</span><span class="num">ISLAND 11</span></div><h3>Iron Archipelago</h3><p>Explore the Iron Archipelago.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="ember-vale.html" data-search="ember vale"><div class="islandtop"><span class="icon">🔥</span><span class="num">ISLAND 12</span></div><h3>Ember Vale</h3><p>Explore Ember Vale.</p><span class="open">Explore island <span>↗</span></span></a>
+<a class="island" href="the-boarder.html" data-search="the border crossing boundary"><div class="islandtop"><span class="icon">🚪</span><span class="num">ISLAND 13</span></div><h3>The Border</h3><p>A destination at the edge of the known island route.</p><span class="open">Explore island <span>↗</span></span></a>
+</div>
+<div class="empty" id="noResults">No islands match that search. Try another name or keyword.</div>
+</section>
+</main>
+<footer><p><strong>BOOKS OF LEGENDS</strong></p><p>Explore. Discover. Become a Legend.</p></footer>
+<script>
+(function(){
+ const input=document.getElementById("islandSearch");
+ const cards=Array.from(document.querySelectorAll(".island"));
+ const count=document.getElementById("resultCount");
+ const empty=document.getElementById("noResults");
+ function filterIslands(){
+  const query=input.value.trim().toLowerCase();let visible=0;
+  cards.forEach(card=>{
+   const text=(card.innerText+" "+(card.dataset.search||"")).toLowerCase();
+   const matches=text.includes(query);card.style.display=matches?"":"none";
+   if(matches)visible++;
+  });
+  count.textContent=visible;empty.style.display=visible===0?"block":"none";
+ }
+ input.addEventListener("input",filterIslands);
+})();
+</script>
+</body>
+</html>
