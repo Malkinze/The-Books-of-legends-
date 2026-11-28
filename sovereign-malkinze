@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090511">
+<title>Sovereign Malkinze | The Books of Legends</title>
+
+<style>
+:root{
+--bg:#090511;
+--gold:#e6c47d;
+--muted:#c6b8d8;
+--line:#58377c;
+--white:#f7f1ff;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at 50% -10%,#32104f,var(--bg) 60%);
+color:var(--white);
+font-family:Arial,sans-serif;
+}
+
+header{
+text-align:center;
+padding:22px 15px;
+border-bottom:1px solid var(--line);
+}
+
+header a{
+color:var(--gold);
+text-decoration:none;
+}
+
+main{
+width:min(950px,92%);
+margin:34px auto;
+}
+
+.panel{
+display:grid;
+grid-template-columns:minmax(240px,.9fr) 1.1fr;
+gap:26px;
+padding:20px;
+border:1px solid var(--line);
+border-radius:16px;
+background:linear-gradient(145deg,#211331,#0c0713);
+}
+
+.portrait{
+position:relative;
+min-height:390px;
+border-radius:12px;
+overflow:hidden;
+background:radial-gradient(ellipse,#39204f,#0c0712 75%);
+display:grid;
+place-items:center;
+color:var(--gold);
+font:60px Georgia,serif;
+isolation:isolate;
+}
+
+.portrait img{
+position:relative;
+z-index:2;
+width:100%;
+height:100%;
+max-height:560px;
+object-fit:contain;
+}
+
+.lightning-glow{
+position:absolute;
+inset:-20%;
+z-index:1;
+pointer-events:none;
+background:radial-gradient(
+ellipse,
+rgba(255,220,130,.3),
+rgba(120,90,255,.15) 40%,
+transparent 70%
+);
+animation:powerPulse 2.5s ease-in-out infinite;
+}
+
+.lightning{
+position:absolute;
+inset:0;
+z-index:3;
+pointer-events:none;
+opacity:0;
+background:
+linear-gradient(115deg,transparent 38%,rgba(255,255,220,.95) 39%,transparent 40%),
+linear-gradient(65deg,transparent 58%,rgba(160,130,255,.8) 59%,transparent 60%),
+linear-gradient(140deg,transparent 70%,rgba(255,220,130,.9) 71%,transparent 72%);
+filter:drop-shadow(0 0 8px #e6c47d);
+animation:lightningFlash 4s infinite;
+}
+
+@keyframes powerPulse{
+0%,100%{transform:scale(.95);opacity:.5}
+50%{transform:scale(1.15);opacity:1}
+}
+
+@keyframes lightningFlash{
+0%,78%,82%,100%{opacity:0}
+79%{opacity:1}
+80%{opacity:.15}
+81%{opacity:.9}
+}
+
+.realm{
+color:#c28eff;
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+margin:8px 0;
+}
+
+h1{
+font:clamp(30px,5vw,46px) Georgia,serif;
+color:var(--gold);
+margin:10px 0 16px;
+}
+
+.description{
+color:var(--muted);
+line-height:1.8;
+}
+
+.forms{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+margin-top:22px;
+}
+
+.forms button{
+background:#130b1e;
+border:1px solid #5c3b79;
+border-radius:9px;
+padding:9px 12px;
+color:var(--gold);
+cursor:pointer;
+}
+
+.forms button.active{
+border-color:var(--gold);
+background:#352044;
+}
+
+footer{
+text-align:center;
+color:#a99bbd;
+padding:24px;
+font-size:11px;
+letter-spacing:2px;
+}
+
+@media(max-width:650px){
+.panel{grid-template-columns:1fr}
+.portrait{min-height:280px}
+}
+
+@media(prefers-reduced-motion:reduce){
+.lightning-glow,.lightning{
+animation:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../characters.html">← Return to Character Archive</a>
+</header>
+
+<main>
+<section class="panel">
+
+<div class="portrait" id="portrait">✦</div>
+
+<div>
+<div class="realm" id="realm">Celestial Realms</div>
+
+<h1 id="name">Sovereign Malkinze</h1>
+
+<p class="description" id="description">
+A sovereign of the Celestial Realms, known for his calm presence and formidable authority.
+</p>
+
+<div class="forms" id="forms"></div>
+</div>
+
+</section>
+</main>
+
+<footer>
+THE BOOKS OF LEGENDS · CHARACTER ARCHIVE
+</footer>
+
+<script>
+const profile = {
+name:"Sovereign Malkinze",
+realm:"Celestial Realms",
+description:"A sovereign of the Celestial Realms, known for his calm presence and formidable authority.",
+image:"../images/characters/sovereign-malkinze.png",
+forms:[]
+};
+
+const portrait=document.getElementById("portrait");
+
+document.getElementById("name").textContent=profile.name;
+document.getElementById("realm").textContent=profile.realm;
+document.getElementById("description").textContent=profile.description;
+
+function showImage(src){
+portrait.replaceChildren();
+
+const glow=document.createElement("div");
+glow.className="lightning-glow";
+
+const lightning=document.createElement("div");
+lightning.className="lightning";
+
+portrait.append(glow,lightning);
+
+if(!src){
+portrait.insertAdjacentText("beforeend","✦");
+return;
+}
+
+const img=document.createElement("img");
+img.src=src;
+img.alt=profile.name;
+
+img.onerror=()=>{
+img.remove();
+portrait.insertAdjacentText("beforeend","✦");
+};
+
+portrait.appendChild(img);
+}
+
+showImage(profile.image);
+
+const forms=document.getElementById("forms");
+
+(profile.forms||[]).forEach((form,index)=>{
+const button=document.createElement("button");
+button.textContent=form.label;
+
+if(index===0)button.classList.add("active");
+
+button.addEventListener("click",()=>{
+forms.querySelectorAll("button")
+.forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+showImage(form.image);
+});
+
+forms.appendChild(button);
+});
+</script>
+
+</body>
+</html>
