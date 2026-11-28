@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090510">
+<title>Items & Equipment | The Books of Legends</title>
+<meta name="description" content="Explore weapons, accessories, equipment, materials, collectibles and currencies featured in The Books of Legends.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="shell">
+<section class="hero"><div class="eyebrow">PLAYER CATALOGUE</div><h1>Items & Equipment</h1><p>Explore weapons, accessories, equipment, materials, collectibles and currencies featured in The Books of Legends.</p><div class="hero-line"></div></section>
+
+<section class="section"><div class="section-head"><h2>Item Catalogue</h2><p>Browse the equipment and collectible catalogue as entries are published.</p></div>
+<div class="toolbar"><input class="field" id="itemSearch" type="search" placeholder="Search items and equipment..." aria-label="Search items"></div>
+<div class="grid" id="itemGrid">
+<div class="tile item" data-name="Weapons"><div class="tag">Catalogue</div><h3>Weapons</h3><p>Weapon entries and their confirmed details.</p></div>
+<div class="tile item" data-name="Accessories"><div class="tag">Catalogue</div><h3>Accessories</h3><p>Accessory entries and their confirmed details.</p></div>
+<div class="tile item" data-name="Equipment"><div class="tag">Catalogue</div><h3>Equipment</h3><p>Player equipment and available gear.</p></div>
+<div class="tile item" data-name="Materials"><div class="tag">Catalogue</div><h3>Materials</h3><p>Materials and resources found throughout the world.</p></div>
+<div class="tile item" data-name="Collectibles"><div class="tag">Catalogue</div><h3>Collectibles</h3><p>Collectible items and special finds.</p></div>
+<div class="tile item" data-name="Currencies"><div class="tag">Catalogue</div><h3>Currencies</h3><p>Learn about the currencies used in the game.</p></div>
+</div><div class="empty" id="noItems" hidden><strong>No matching category</strong>Try another search term.</div></section>
+<section class="section"><div class="panel"><h3>Item Details</h3><p>Published entries can include an item's name, category, description, source and other confirmed player-facing information.</p></div></section>
+<script>
+document.getElementById('itemSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase(),shown=0;document.querySelectorAll('.item').forEach(x=>{let ok=x.dataset.name.toLowerCase().includes(q);x.hidden=!ok;if(ok)shown++});document.getElementById('noItems').hidden=shown>0});
+</script>
+
+</main>
+<footer><strong>THE BOOKS OF LEGENDS</strong><div>Explore the realms. Discover the legends.</div><div class="foot-links"><a href="index.html">Home</a><a href="news.html">Newsroom</a><a href="game.html">Game</a><a href="universe.html">Universe</a></div></footer>
+<script src="site-nav.js"></script>
+</body></html>
