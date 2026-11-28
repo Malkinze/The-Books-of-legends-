@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090510">
+  <title>Legends Store | The Books of Legends</title>
+  <meta name="description" content="Explore free promotional codes, premium offers and virtual items in The Books of Legends.">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .store-hero{padding:58px 0 30px}
+    .store-kicker{color:var(--purple);font-size:10px;letter-spacing:2.6px;text-transform:uppercase;font-weight:800}
+    .store-hero h1{font:700 clamp(38px,7vw,62px)/1.05 Georgia,serif;color:var(--gold);margin:10px 0}
+    .store-hero p{max-width:720px;color:var(--muted);font-size:15px;margin:0}
+    .store-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+    .store-tab{border:1px solid var(--line);background:#160d22;color:var(--text);padding:10px 15px;border-radius:9px;cursor:pointer;font-size:12px}
+    .store-tab.active,.store-tab:hover{border-color:var(--gold);color:var(--gold);background:#21132f}
+    .store-section{padding:18px 0 34px}
+    .store-section[hidden]{display:none}
+    .store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .store-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:linear-gradient(145deg,#1c1129,#100a18);display:flex;flex-direction:column;min-height:230px}
+    .store-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+    .store-code{font:700 18px Georgia,serif;color:var(--gold);overflow-wrap:anywhere}
+    .store-label{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--purple);font-weight:800}
+    .store-card p{font-size:13px;color:var(--muted);margin:7px 0}
+    .store-reward{color:var(--text);font-size:13px;margin:10px 0 14px;padding-left:18px}
+    .store-meta{font-size:11px;color:var(--muted);margin-top:auto;padding-top:10px}
+    .store-card .btn{margin-top:12px;width:100%;cursor:not-allowed}
+    .store-card .btn.disabled{opacity:.55}
+    .store-note{border:1px solid #62417d;background:#160d22;border-radius:12px;padding:15px 17px;color:var(--muted);font-size:12px;margin:14px 0 20px}
+    .store-note strong{color:var(--gold)}
+    .store-placeholder{border:1px dashed #604276;border-radius:14px;padding:25px;background:#120b1b;text-align:center}
+    .store-placeholder h3{font:600 21px Georgia,serif;color:var(--gold);margin:0 0 8px}
+    .store-placeholder p{max-width:650px;margin:0 auto;color:var(--muted);font-size:13px}
+    .store-price{font:700 20px Georgia,serif;color:var(--gold);margin:10px 0}
+    .status{display:inline-block;border:1px solid #62417d;border-radius:30px;padding:4px 9px;color:var(--gold2);font-size:10px}
+    .status.free{border-color:#34745a;color:#9ce0b7}
+    .status.pending{border-color:#8a6c35;color:#f1d98d}
+    .store-footnote{font-size:11px;color:var(--muted);margin-top:12px}
+    @media(max-width:850px){.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.store-grid{grid-template-columns:1fr}.store-hero{padding:42px 0 22px}}
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="shell">
+    <section class="store-hero">
+      <div class="store-kicker">The official marketplace</div>
+      <h1>Legends Store</h1>
+      <p>Discover promotional rewards, special offers and virtual items from across The Books of Legends. Some offers are free, while premium purchases will become available through supported Roblox purchasing features.</p>
+      <div class="hero-line"></div>
+    </section>
+
+    <div class="store-tabs" role="tablist" aria-label="Store categories">
+      <button class="store-tab active" type="button" role="tab" aria-selected="true" data-tab="free">Free Codes</button>
+      <button class="store-tab" type="button" role="tab" aria-selected="false" data-tab="premium">Premium Offers</button>
+      <button class="store-tab" type="button" role="tab" aria-selected="false" data-tab="items">Virtual Items</button>
+    </div>
+
+    <section class="store-section" id="section-free" role="tabpanel">
+      <div class="section-head">
+        <h2>Promotional Codes</h2>
+        <p>Redeem active codes in-game when the code redemption feature becomes available.</p>
+      </div>
+      <div class="store-note"><strong>Code rotation:</strong> Regular codes remain available until their listed expiry. New codes may arrive during major events or approximately every two months. Expired codes may return in a later rotation.</div>
+      <div class="store-grid">
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Limited event release</span><span class="status pending">Planned</span></div>
+          <div class="store-code">Black_Armour</div>
+          <p>A special equipment reward for players who claim this event code.</p>
+          <ul class="store-reward"><li>Permanent Black Armour set</li><li>Permanent Black Sword</li><li>Balanced stats for fair progression</li></ul>
+          <div class="store-meta">Availability: Event release · Expiry: To be announced</div>
+          <button class="btn secondary disabled" type="button" disabled>Redemption coming later</button>
+        </article>
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Regular rotation</span><span class="status free">Free</span></div>
+          <div class="store-code">The gold within</div>
+          <p>A straightforward boost to your in-game reserves.</p>
+          <ul class="store-reward"><li>10 Gold Bars</li></ul>
+          <div class="store-meta">Availability: Active rotation · Expiry: To be announced</div>
+          <button class="btn secondary disabled" type="button" disabled>Redemption coming later</button>
+        </article>
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Regular rotation · Boost</span><span class="status free">Free</span></div>
+          <div class="store-code">Richie's</div>
+          <p>Earn more Yarets while the temporary boost is active.</p>
+          <ul class="store-reward"><li>2× Yarets earnings</li><li>20-minute duration</li><li>One redemption per release, up to two releases per account</li></ul>
+          <div class="store-meta">Availability: Active rotation · Renewal can allow a second redemption</div>
+          <button class="btn secondary disabled" type="button" disabled>Redemption coming later</button>
+        </article>
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Regular rotation · Boost</span><span class="status free">Free</span></div>
+          <div class="store-code">Am_on_fire</div>
+          <p>Accelerate your levelling during this temporary experience boost.</p>
+          <ul class="store-reward"><li>2× EXP</li><li>20-minute duration</li><li>One redemption per release, up to two releases per account</li></ul>
+          <div class="store-meta">Availability: Active rotation · Renewal can allow a second redemption</div>
+          <button class="btn secondary disabled" type="button" disabled>Redemption coming later</button>
+        </article>
+      </div>
+      <p class="store-footnote">Code status and dates are placeholders until releases are scheduled. Codes cannot be redeemed on this website yet.</p>
+    </section>
+
+    <section class="store-section" id="section-premium" role="tabpanel" hidden>
+      <div class="section-head">
+        <h2>Premium Offers</h2>
+        <p>Special paid offers will be displayed here when their purchase flow is ready.</p>
+      </div>
+      <div class="store-grid">
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Premium code concept</span><span class="status pending">Planned</span></div>
+          <div class="store-code">Celestial_embrace</div>
+          <p>A high-value reward package being considered for a premium event offer.</p>
+          <ul class="store-reward"><li>Up to 1,000,000 Yarets</li><li>5 Blood Ruby Shards</li><li>10 Gold Bars</li></ul>
+          <div class="store-price">Price to be announced</div>
+          <button class="btn disabled" type="button" disabled>Purchases not available yet</button>
+        </article>
+      </div>
+      <div class="store-note"><strong>Purchasing notice:</strong> This catalogue is not a checkout. Any future paid in-experience rewards must use purchasing methods permitted by Roblox and be connected to the game correctly.</div>
+    </section>
+
+    <section class="store-section" id="section-items" role="tabpanel" hidden>
+      <div class="section-head">
+        <h2>Virtual Items</h2>
+        <p>Explore the kinds of items that may appear in the store as the game develops.</p>
+      </div>
+      <div class="store-grid">
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Equipment</span><span class="status pending">Coming later</span></div>
+          <div class="store-code">Weapons & Armour</div>
+          <p>Special equipment and appearance collections.</p>
+          <div class="store-meta">Item details and availability to be announced.</div>
+          <button class="btn disabled" type="button" disabled>Not available yet</button>
+        </article>
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Cosmetics</span><span class="status pending">Coming later</span></div>
+          <div class="store-code">Character Cosmetics</div>
+          <p>Visual customisation and themed collections.</p>
+          <div class="store-meta">Item details and availability to be announced.</div>
+          <button class="btn disabled" type="button" disabled>Not available yet</button>
+        </article>
+        <article class="store-card">
+          <div class="store-card-top"><span class="store-label">Bundles</span><span class="status pending">Coming later</span></div>
+          <div class="store-code">Special Bundles</div>
+          <p>Curated collections that may combine eligible items and bonuses.</p>
+          <div class="store-meta">Contents and availability to be announced.</div>
+          <button class="btn disabled" type="button" disabled>Not available yet</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>THE BOOKS OF LEGENDS</strong>
+    <div>Explore the universe. Discover your legend.</div>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="codes.html">Codes</a>
+      <a href="game.html">Game</a>
+      <a href="https://discord.gg/ucFkSp3zs" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+    <div class="store-footnote">The Legends Store is a catalogue preview. Purchases and code redemption are not active on this website.</div>
+  </footer>
+
+  <script src="site-nav.js"></script>
+  <script>
+    (() => {
+      const tabs = document.querySelectorAll('.store-tab');
+      const sections = document.querySelectorAll('.store-section');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const selected = tab.dataset.tab;
+          tabs.forEach(item => {
+            const active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', String(active));
+          });
+          sections.forEach(section => {
+            section.hidden = section.id !== `section-${selected}`;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
